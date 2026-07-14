@@ -1,0 +1,31 @@
+﻿@startuml
+skinparam componentStyle uml2
+
+package "TaskManagerSynergy" {
+
+    component "Program" as Program
+
+    component "InputModule" as Input
+    component "StorageModule" as Storage
+    component "ReportModule" as Report
+
+    package "Models" {
+        component "TaskItem" as Task
+    }
+
+    Program --> Input : использует
+    Program --> Storage : использует
+    Program --> Report : использует
+    Program --> Task : использует
+
+    Input --> Task
+    Storage --> Task
+    Report --> Task
+}
+
+note right of Program
+  Главный класс приложения.
+  Координирует работу всех модулей.
+end note
+
+@enduml

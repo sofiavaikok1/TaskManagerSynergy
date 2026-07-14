@@ -1,0 +1,49 @@
+﻿@startuml
+skinparam classAttributeIconSize 0
+
+class TaskItem {
+  -int _nextId
+  +int Id
+  +string Title
+  +string Description
+  +string Assignee
+  +DateTime DueDate
+  +int Priority
+  +string Status
+  +ToString()
+  +{static} GetNextId()
+  +{static} SetNextId()
+}
+
+class StorageModule {
+  -string _filePath
+  +LoadTasks() : List<TaskItem>
+  +SaveTasks(List<TaskItem>)
+}
+
+class InputModule {
+  +{static} CreateNewTask() : TaskItem
+  +{static} ChangeTaskStatus(List<TaskItem>)
+}
+
+class ReportModule {
+  +{static} ShowAllTasks(List<TaskItem>)
+  +{static} ShowUpcomingTasks(List<TaskItem>, int)
+  +{static} ShowProjectProgress(List<TaskItem>)
+}
+
+class Program {
+  +{static} Main(string[])
+  +{static} IntegrationSmokeTest()
+}
+
+' Связи
+TaskItem "1" <-- "*" StorageModule
+TaskItem "1" <-- "*" InputModule
+TaskItem "1" <-- "*" ReportModule
+
+Program --> StorageModule
+Program --> InputModule
+Program --> ReportModule
+
+@enduml
